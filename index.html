@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Drawing App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌸 Flower Drawing Studio</h1>
+            <p>Create beautiful flowers with ease</p>
+        </header>
+
+        <div class="main-content">
+            <aside class="control-panel">
+                <div class="section">
+                    <h3>Flower Properties</h3>
+                    
+                    <div class="control-group">
+                        <label for="petalCount">Number of Petals: <span id="petalCountValue">6</span></label>
+                        <input type="range" id="petalCount" min="3" max="20" value="6">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="petalLength">Petal Length: <span id="petalLengthValue">60</span></label>
+                        <input type="range" id="petalLength" min="20" max="150" value="60">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="petalWidth">Petal Width: <span id="petalWidthValue">40</span></label>
+                        <input type="range" id="petalWidth" min="10" max="100" value="40">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="petalShape">Petal Shape:</label>
+                        <select id="petalShape">
+                            <option value="ellipse">Ellipse</option>
+                            <option value="pointed">Pointed</option>
+                            <option value="rounded">Rounded</option>
+                            <option value="heart">Heart</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="petalColor">Petal Color:</label>
+                        <input type="color" id="petalColor" value="#ff69b4">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="centerColor">Center Color:</label>
+                        <input type="color" id="centerColor" value="#ffff00">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="centerSize">Center Size: <span id="centerSizeValue">20</span></label>
+                        <input type="range" id="centerSize" min="10" max="50" value="20">
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Stem Properties</h3>
+                    
+                    <div class="control-group">
+                        <label for="stemColor">Stem Color:</label>
+                        <input type="color" id="stemColor" value="#228b22">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="stemThickness">Stem Thickness: <span id="stemThicknessValue">8</span></label>
+                        <input type="range" id="stemThickness" min="2" max="20" value="8">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="stemCurve">Stem Curve: <span id="stemCurveValue">30</span></label>
+                        <input type="range" id="stemCurve" min="0" max="100" value="30">
+                    </div>
+
+                    <div class="control-group">
+                        <label>
+                            <input type="checkbox" id="addLeaves" checked>
+                            Add Leaves
+                        </label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Drawing Tools</h3>
+                    
+                    <div class="tool-buttons">
+                        <button id="drawFlowerBtn" class="btn btn-primary">🌺 Generate Flower</button>
+                        <button id="freeDrawBtn" class="btn">✏️ Free Draw</button>
+                        <button id="eraserBtn" class="btn">🧹 Eraser</button>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="brushSize">Brush Size: <span id="brushSizeValue">5</span></label>
+                        <input type="range" id="brushSize" min="1" max="50" value="5">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="brushColor">Brush Color:</label>
+                        <input type="color" id="brushColor" value="#000000">
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Actions</h3>
+                    
+                    <div class="action-buttons">
+                        <button id="clearBtn" class="btn btn-secondary">🗑️ Clear Canvas</button>
+                        <button id="saveBtn" class="btn btn-success">💾 Save Image</button>
+                        <button id="addToGalleryBtn" class="btn btn-primary">➕ Add to Gallery</button>
+                        <button id="randomBtn" class="btn">🎲 Random Flower</button>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="canvas-area">
+                <canvas id="drawingCanvas"></canvas>
+            </div>
+        </div>
+
+        <section class="gallery-section">
+            <h2>Your Flower Gallery</h2>
+            <div id="gallery" class="gallery"></div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
